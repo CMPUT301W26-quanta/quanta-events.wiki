@@ -1,4 +1,4 @@
 This is the wiki for the Story Board UI for the Quanta app, made on Figma. 
 
-<img width="1925" height="1204" alt="Group 6 (1)" src="https://github.com/user-attachments/assets/43ed89f0-2e42-4053-9693-500667514031" />
-<img width="2784" height="1308" alt="Group 6" src="https://github.com/user-attachments/assets/4accb836-2972-41fe-aad6-668a06dc627d" />
+<img width="6178" height="7829" alt="Group 3" src="https://github.com/user-attachments/assets/2761f914-b659-4dc2-b74e-459a45d4055a" />
+
