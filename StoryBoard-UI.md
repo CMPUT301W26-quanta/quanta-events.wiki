@@ -12,5 +12,8 @@ This is the wiki for the Story Board UI for the Quanta app, made on Figma.
 ## Organizer UI Mockup Part 2
 <img width="4766" alt="Group 10 (2)" src="https://github.com/CMPUT301W26-quanta/quanta-events/blob/main/docs/Storyboard%3AUI/Group%2010%20(2).png" />
 
+## Admin UI Mockup
+<img width="5027" alt"Group 13" src="https://github.com/CMPUT301W26-quanta/quanta-events/blob/main/docs/Storyboard%3AUI/Group%2013.png" />
+
 ## Storyboard Sequence
 <img width="6178" alt="Group 10" src="https://github.com/CMPUT301W26-quanta/quanta-events/blob/main/docs/Storyboard%3AUI/Group%2010.png" />
