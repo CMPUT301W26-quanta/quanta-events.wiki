@@ -5,7 +5,7 @@ Welcome to the quanta-events wiki!
 | ------------ | --------- |
 |`Jaiden Appiah`    | `resoinaut` |
 | `Jed Krause`    | `JorunnaParva06` |
-| `Komal Kaur ` | `komalpr1`  |
+| `Komal Kaur` | `komalpr1`  |
 | `Shangzhi Ilarionov` | `shanzhyilarionov`  |
 | `Talyn Veugelers` | `GlitchlessCode`  |
 | `Divy Vaghasiya` | `Divy-21`  |
