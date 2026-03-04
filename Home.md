@@ -1,6 +1,6 @@
 Welcome to the quanta-events wiki!
 
-# Members:
+# Members
 | Student Name | GitHub ID      |
 | ------------ | --------- |
 |`Jaiden Appiah`    | `resoinaut` |
