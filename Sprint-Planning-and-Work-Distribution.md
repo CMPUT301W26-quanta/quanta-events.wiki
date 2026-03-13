@@ -45,3 +45,9 @@
 
 - Shangzhi
   - Create and update UML diagrams
+
+- Komal
+  - Create Information UI
+  - Work on fragments java code
+  - Write UI test/UI Testing for Smart Burger Menu 
+
