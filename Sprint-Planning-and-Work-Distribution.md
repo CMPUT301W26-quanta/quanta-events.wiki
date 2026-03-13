@@ -23,6 +23,19 @@
   - Create QR scanner & display
   - Review PRs
 
+- Divy:
+  - Continue work on some firebase cloud functions with Talyn 
+  - Made getWaitlist, getOrganizerName, updateEvent, getWaitlist, joinWaitlist, leaveWaitlist and many other functions.
+  - Create, Update, Delete user account and Authentication
+  - Join/Leave Waitlist
+  - Create/Update Event
+  - Create EventViewModel and functions which call firebase functions.
+  - Completed java docs for classes which did not have any.
+  - Reviewed PRs
+  - Worked with Talyn on Display Events in Event Dashboard Event list, Event History, Admin Event Browser 
+  - Event Details Screen which displays poster, waitlist count, registration start time, location and organizer name
+  - Image upload/update/remove option when creating events
+
 - Jed
   - Create model classes
   - Create UserViewModel and functions
