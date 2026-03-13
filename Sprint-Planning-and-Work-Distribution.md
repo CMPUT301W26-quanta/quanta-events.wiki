@@ -22,3 +22,10 @@
   - Refactor entire navigation system
   - Create QR scanner & display
   - Review PRs
+
+- Jed
+  - Create model classes
+  - Create UserViewModel and functions
+  - Write documentation
+  - Start notification-related cloud functions
+  - Review PRs
