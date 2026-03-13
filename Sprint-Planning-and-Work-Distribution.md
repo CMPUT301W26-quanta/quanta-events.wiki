@@ -42,3 +42,6 @@
   - Write documentation
   - Start notification-related cloud functions
   - Review PRs
+
+- Shangzhi
+  - Create and update UML diagrams
