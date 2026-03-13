@@ -1,6 +1,7 @@
 # 4th March Team Meeting in Lab (10-15 minutes)
 - No distribution of work done
 - Talk about project requirements needed.
+- Address TA feedback for Project Part 2.
 - Task Distribution(Self claimed):
   - Divy and Talyn (Work with firebase cloud functions)
   - Divy (Work on all UI screens and base fragment designs except for home fragment and information fragment)
