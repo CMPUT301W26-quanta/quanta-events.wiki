@@ -51,3 +51,12 @@
   - Work on fragments java code
   - Write UI test/UI Testing for Smart Burger Menu 
 
+- Jaiden
+  - Implemented getAllUsers on the server side
+  - Added admin image browser
+  - Gave admins the ability to remove images from other's events
+  - Added admin profile browser
+  - Made the profile browser take you to the notification history page for organizer profiles
+  - Working on making the notification history fragment fetch the history for the correct user
+  - Gave admins the ability to delete user's profiles
+  - Helped with admin event browser
