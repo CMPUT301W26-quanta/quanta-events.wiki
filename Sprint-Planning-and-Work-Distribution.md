@@ -59,4 +59,4 @@
     - Made each organizer profile take you to the notification history page
     - Working on making the notification history fragment fetch the history for the correct user
   - Gave admins the ability to delete user's profiles
-  - Helped with admin event browser
+  - Helped with UI and navigation in other fragments as well, and with the event details page functionality
