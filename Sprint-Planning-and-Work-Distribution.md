@@ -15,3 +15,10 @@
   - Divy (Create, Update, Delete user account and Authentication), (Join/Leave Waitlist), (Create/Update Event), (Worked with Talyn on Display Events in Event Dashboard, Event list, Event History, Admin Event Browser), (Event Details Screen which displays poster, waitlist count, registration start time, location and organizer name) [Most of them finished before Team Meeting]
   - Divy (Image upload/update/remove option when creating events)
 
+# Work Distribution
+- Talyn
+  - Create events fetching function
+  - Improve github actions workflows
+  - Refactor entire navigation system
+  - Create QR scanner & display
+  - Review PRs
