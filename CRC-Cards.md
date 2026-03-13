@@ -1,3 +1,5 @@
+# CRC Cards
+
 # Event (model)
 
 | Responsibility                                            | Collaborators |
@@ -41,7 +43,7 @@
 | Responsibility              | Collaborators |
 | :-------------------------- | :------------ |
 | View & delete other users   | User          |
-| View & delete events        | Entrant<br>   |
+| View & delete events        | Entrant       |
 | View & delete images        | Organizer     |
 | View & delete notifications | Admin         |
 |                             | Event         |
@@ -51,7 +53,7 @@
 
 | Responsibility               | Collaborators |
 | :--------------------------- | :------------ |
-| Store notification id (UUID) | -User         |
+| Store notification id (UUID) | User          |
 | Store notification message   |               |
 | Store sender id              |               |
 | Store all recipient ids      |               |
@@ -89,6 +91,7 @@
 | Getting and setting event details               | Event         |
 | Provide event models with data                  |               |
 | Getting and setting event models’ entrant lists |               |
+| Waitlist operations (check/join/leave/count)    |               |
 
 # MultiEventViewModel (view-model)
 
@@ -149,15 +152,18 @@
 | Responsibility                                                                   | Collaborators  |
 | :------------------------------------------------------------------------------- | :------------- |
 | Displays editable event details                                                  | EventViewModel |
-| Displays an option to edit event images Displays an option to save event details |                |
+| Displays an option to edit event images Displays an option to save event details |               |
 
 # EventDetailsFragment (view)
 
 | Responsibility                                                                                 | Collaborators  |
 | :--------------------------------------------------------------------------------------------- | :------------- |
-| Displays the details of a specific event Displays how many people are interested in this event | EventViewModel |
-| Display options to join/exit an event wait list for entrants                                   | UserViewModel  |
+| Displays the details of a specific event                                                       | EventViewModel |
+| Displays how many people are interested in this event                                           | EventViewModel |
+| Display options to join/exit an event wait list for entrants                                    | EventViewModel |
 | Display enrollment and management options as appropriate                                       | ImageViewModel |
+| Loads organizer name                                                                            | EventViewModel |
+| Reads session                                                                                   | SessionStore   |
 
 # EventListFragment (view)
 
@@ -216,8 +222,11 @@
 
 | Responsibility                                                                            | Collaborators       |
 | :---------------------------------------------------------------------------------------- | :------------------ |
-| Displays a list of all events created by an organizer Display an option to add new events | MultiEventViewModel |
-|                                                                                           | EventListAdapter    |
+| Displays a list of all events created by an organizer                                      | EventViewModel      |
+| Displays an option to add new events                                                       | EventViewModel      |
+|                                                                                            | EventCardAdapter    |
+|                                                                                            | ImageViewModel      |
+|                                                                                            | SessionStore        |
 
 # NotificationHistoryFragment (view)
 
@@ -265,13 +274,131 @@
 
 # NotificationListAdapter (array adapter)
 
-| Responsibility                                                      | Collaborators               |     |
-| :------------------------------------------------------------------ | :-------------------------- | --- |
-| Convert notification objects into viewable elements to be displayed | HomeFragment                |     |
-|                                                                     | NotificationHistoryFragment |     |
+| Responsibility                                                      | Collaborators               |
+| :------------------------------------------------------------------ | :-------------------------- |
+| Convert notification objects into viewable elements to be displayed | HomeFragment                |
+|                                                                     | NotificationHistoryFragment |
 
 # ImageListAdapter (array adapter)
 
 | Responsibility                                                                | Collaborators             |
 | :---------------------------------------------------------------------------- | :------------------------ |
 | Convert image objects into viewable elements to be displayed in a list format | AdminImageBrowserFragment |
+
+---
+
+# Additional/Updated CRC Cards based on the implementation in our app.
+
+# MainActivity
+
+| Responsibility            | Collaborators |
+| :------------------------ | :------------ |
+| Initialize App UI         | SessionStore  |
+| Navigation                | FragmentInfoStore |
+| Role based navigation     | UserViewModel |
+|                           | SmartBurger |
+|                           | SmartBurgerState |
+
+# SessionStore
+
+| Responsibility                      | Collaborators |
+| :---------------------------------- | :------------ |
+| Persist session (user/device)       | SharedPreferences |
+| Expose session + role mask          | Observing fragments |
+
+# FragmentInfoStore
+
+| Responsibility                 | Collaborators |
+| :----------------------------- | :------------ |
+| Provide title/subtitle/icon    | Fragments |
+| Update top bar                 | MainActivity |
+
+# ImageViewModel
+
+| Responsibility                          | Collaborators |
+| :-------------------------------------- | :------------ |
+| Upload/load event images                | Firebase Functions |
+| Provide images to UI                    | Event editor/details fragments |
+
+# EventDashboardFragment
+
+| Responsibility                          | Collaborators |
+| :-------------------------------------- | :------------ |
+| Show organizer’s created events         | EventViewModel |
+| Load event images                       | ImageViewModel |
+| Read session                            | SessionStore |
+| Render list                             | EventCardAdapter |
+
+# EntrantEventBrowserFragment
+
+| Responsibility                          | Collaborators |
+| :-------------------------------------- | :------------ |
+| Show available events to join           | EventViewModel |
+| Load event images                       | ImageViewModel |
+| Read session                            | SessionStore |
+| Render list                             | EventCardAdapter |
+
+# EntrantEventListFragment
+
+| Responsibility                          | Collaborators |
+| :-------------------------------------- | :------------ |
+| Show enrolled events                    | EventViewModel |
+| Load event images                       | ImageViewModel |
+| Read session                            | SessionStore |
+| Render list                             | EventCardAdapter |
+
+# EntrantEventHistoryFragment
+
+| Responsibility                          | Collaborators |
+| :-------------------------------------- | :------------ |
+| Show past events                        | EventViewModel |
+| Load event images                       | ImageViewModel |
+| Read session                            | SessionStore |
+| Render list                             | EventCardAdapter |
+
+# EventCreateEditorFragment
+
+| Responsibility                          | Collaborators |
+| :-------------------------------------- | :------------ |
+| Create/update event                     | EventViewModel |
+| Upload/load images                      | ImageViewModel |
+| Read session                            | SessionStore |
+
+# EventWaitingListFragment
+
+| Responsibility                          | Collaborators |
+| :-------------------------------------- | :------------ |
+| Display waitlist                        | EventViewModel |
+| Read session                            | SessionStore |
+
+# AdminEventBrowserFragment
+
+| Responsibility                          | Collaborators |
+| :-------------------------------------- | :------------ |
+| Browse all events                       | EventViewModel |
+| Load event images                       | ImageViewModel |
+| Read session                            | SessionStore |
+| Render list                             | EventCardAdapter |
+
+# AccountFragment
+
+| Responsibility                          | Collaborators |
+| :-------------------------------------- | :------------ |
+| Display and edit account details        | UserViewModel |
+| Update or delete user                   | UserViewModel |
+| Read session                            | SessionStore |
+
+# RegisterFragment
+
+| Responsibility                          | Collaborators |
+| :-------------------------------------- | :------------ |
+| Collect registration details            | UserViewModel |
+| Create user/session                     | SessionStore |
+
+# AdminProfileBrowserFragment=
+
+| Responsibility                          | Collaborators |
+| :-------------------------------------- | :------------ |
+| Display all users for admin             | UserViewModel |
+| Remove users                            | ProfileAdapter |
+
