@@ -61,6 +61,67 @@
   - Gave admins the ability to delete user's profiles
   - Helped with UI and navigation in other fragments as well, and with the event details page functionality
 
+# 18th March Team Meeting in Lab
+ 
+## Current Status
+ 
+### Completed
+- Nav graph
+- Register screen
+- Home screen
+- Account page (updates properly)
+- Organizer events dashboard
+- Create new event (saves correctly)
+- Management page / events list
+- QR code scan
+- Filtering (works, server-side good)
+- Browse events
+- Browse user profiles
+- Notification history (placeholder)
+- Profile deletion
+- Image upload and deletion
+ 
+### In Progress / Issues
+- Notification system — to be finished in Part 4
+- Joining event not updating correctly
+- Pull request for browse events pending
+- US 3.9.1 and 3.10.1 already implemented in app
+- Keyword search: implemented server-side, client-side still needs to be done
+ 
+## Instructor Feedback
+- Feedback will be given in ~1 week
+- Team mark sent first, then updated with individual contribution marks
+- Proud of team for using server-side functions
+- 2 weeks to finish Part 4
+- Frequently push code to GitHub
+- Split work by individual tasks rather than user stories
+- GitHub Projects page is public
+ 
+## New / Updated Requirements
+- **New user story:** Co-organizer delete event — should have similar permissions as organizer
+- Entrant → organizer check: handled server-side (returns error if user is not an organizer)
+- Event details page needs a second argument to indicate the reason the user is there, then show the correct button based on that
+- Admins should be able to enable/disable all roles for a user via a settings cog
+- If finished early, add a wow-factor
+ 
+## Notifications (Jed + Talyn)
+- Research Firebase Cloud Messaging (FCM)
+- Look at FCM API and documentation
+- Flow: app sends token to server → server sends notification to device
+- Need to understand how FCM works end-to-end
+- Small subset PR: cloud function to add FCM tokens to user document
+ 
+## Work Split
+ 
+| Member   | Task |
+|----------|------|
+| Jaiden   | Admin stuff; create util function that converts user document to external user (uuid, name, is entrant, is organizer, is admin) |
+| Divy     | Filter updates; update private event |
+| Talyn    | Loading page |
+| Komal    | Comment UI fragments; comment model class (message, sender ID, timestamp); delete button per comment (admins, entrants, organizers); UI testing; add CRC to wiki for comments class |
+| Jed      | Notification system research; FCM token cloud function PR |
+| Shangzhi | Geolocation research; waitlist map; look at APIs and systems needed |
+
 # Final Sprint Team Meeting
  
 ## Demo & Submission
