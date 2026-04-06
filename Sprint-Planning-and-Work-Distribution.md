@@ -60,3 +60,24 @@
     - Working on making the notification history fragment fetch the history for the correct user
   - Gave admins the ability to delete user's profiles
   - Helped with UI and navigation in other fragments as well, and with the event details page functionality
+
+# Final Sprint Team Meeting
+ 
+## Demo & Submission
+- Final demo during lab time — professors will be present
+- **Due: April 6**
+- Format: 1 min setup / 5 min demo / 1 min takedown
+- Demo tone: treat it like a sales pitch — show off features and polish
+- Simple questions may be asked after
+- Test device compatibility with the projector beforehand
+ 
+## Deliverables
+- [ ] Finish UI tests
+- [ ] Finish unit tests
+- [ ] Update UML diagrams
+- [ ] Update wikis
+- [ ] Review and address feedback
+ 
+## Goals
+- Aim to complete all required work before the next lab (last lab before demo)
+- Extra features/polish can be added once core deliverables are done
