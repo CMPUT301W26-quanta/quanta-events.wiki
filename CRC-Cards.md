@@ -1,404 +1,356 @@
-# CRC Cards
-
 # Event (model)
 
-| Responsibility                                            | Collaborators |
-| :-------------------------------------------------------- | :------------ |
-| Store event id (UUID)                                     | Image         |
-| Store ids of interested entrants                          | User          |
-| Store event details and entrant requirements/restrictions |               |
-| Store image id                                            |               |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Store event metadata (name, description, category, guidelines, timing) | User |
+| Track lists (waitlist, cancelled, final, comments) | Comment |
+| Store location, capacity, registration limits, privacy flags | EventViewModel |
+| Link organizer and image IDs | Image |
 
 # User (model)
 
-| Responsibility                                           | Collaborators |
-| :------------------------------------------------------- | :------------ |
-| Store profile details                                    | Entrant       |
-| Store user id (UUID)                                     | Organizer     |
-| Store device id (UUID)                                   | Admin         |
-| Create Self                                              |               |
-| Delete Self                                              |               |
-| Compose permission structure (Entrant, Organizer, Admin) |               |
-| Synchronize user model with database                     |               |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Store user identity, device ID, and profile info | UserViewModel |
+| Represent roles (Entrant, Organizer, Admin) | Event |
+| Provide notification preference for entrants | Notification |
 
-# Entrant (model)
+# Comment (model)
 
-| Responsibility                    | Collaborators |
-| :-------------------------------- | :------------ |
-| Store entered events ids          | User          |
-| Store event notification settings | Event         |
-| Enter events                      |               |
-| Leave events                      |               |
-
-# Organizer (model)
-
-| Responsibility                   | Collaborators |
-| :------------------------------- | :------------ |
-| Create events -Manage own events | User          |
-| Store created events ids         | Event         |
-| Store sent notification ids      |               |
-
-# Admin (model)
-
-| Responsibility              | Collaborators |
-| :-------------------------- | :------------ |
-| View & delete other users   | User          |
-| View & delete events        | Entrant       |
-| View & delete images        | Organizer     |
-| View & delete notifications | Admin         |
-|                             | Event         |
-|                             | Image         |
-
-# Notification (model)
-
-| Responsibility               | Collaborators |
-| :--------------------------- | :------------ |
-| Store notification id (UUID) | User          |
-| Store notification message   |               |
-| Store sender id              |               |
-| Store all recipient ids      |               |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Store comment ID, sender, message, and timestamp | User |
+| Provide sender display name | CommentViewModel |
 
 # Image (model)
 
-| Responsibility            | Collaborators |
-| :------------------------ | :------------ |
-| Store image id (UUID)     | Event         |
-| Store image data (base64) |               |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Store image ID and Base64 image data | ImageViewModel |
+| Serve as event image payload | Event |
+
+# Notification (model)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Store message/title and audience flags | Event |
+| Link to event ID | NotificationViewModel |
 
 # ExternalUser (model)
 
-| Responsibility                | Collaborators |
-| :---------------------------- | :------------ |
-| Store an external user’s id   | User          |
-| Store an external user’s name | Event         |
-|                               | Admin         |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Provide lightweight user profile for lists | User |
+| Expose role flags for UI filtering | ProfileAdapter |
+
+# ExternalNotification (model)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Provide lightweight notification for history lists | NotificationViewModel |
+
+# ExternalUndismissedNotification (model)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Provide notification payload for the home feed | NotificationViewModel |
+| Track kind and lottery selection status | InviteViewModel |
 
 ---
 
 # UserViewModel (view-model)
 
-| Responsibility                                                      | Collaborators |
-| :------------------------------------------------------------------ | :------------ |
-| Getting and setting profile details                                 | User          |
-| Getting nullable composables permissions structure (null or exists) | Entrant       |
-| Performing fallible operations on composable permission structure   | Organizer     |
-| Hydrate and update model from remote data                           | Admin         |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Create, fetch, update, and delete users via cloud functions | User |
+| Fetch external user lists for admin and invites | ExternalUser |
 
 # EventViewModel (view-model)
 
-| Responsibility                                  | Collaborators |
-| :---------------------------------------------- | :------------ |
-| Getting and setting event details               | Event         |
-| Provide event models with data                  |               |
-| Getting and setting event models’ entrant lists |               |
-| Waitlist operations (check/join/leave/count)    |               |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Create, fetch, update, and delete events via cloud functions | Event |
+| Manage waitlist/selection/final/cancelled lists | ExternalUser |
+| Join/leave events and handle lottery actions | InviteViewModel |
 
-# MultiEventViewModel (view-model)
+# CommentViewModel (view-model)
 
-| Responsibility                                    | Collaborators |
-| :------------------------------------------------ | :------------ |
-| Getting list of data about events                 | Event         |
-| Update the view with events to be displayed       |               |
-| Update the view listings based on applied filters |               |
-| Hydrate and update model from remote data         |               |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Create, fetch, and delete comments via cloud functions | Comment |
+| Provide event comment lists | Event |
+
+# ImageViewModel (view-model)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Create, fetch, and delete images via cloud functions | Image |
+| Supply images for event cards/details | Event |
 
 # NotificationViewModel (view-model)
 
-| Responsibility                                                                          | Collaborators |
-| :-------------------------------------------------------------------------------------- | :------------ |
-| Getting and setting new notifications to be displayed based on notification preferences | Notification  |
-|                                                                                         | User          |
-|                                                                                         | Entrant       |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Create and send notifications for events | Notification |
+| Fetch notification history and undismissed notifications | ExternalNotification |
+| Dismiss notifications in the home feed | ExternalUndismissedNotification |
 
-# MultiNotificationViewModel (view-model)
+# InviteViewModel (view-model)
 
-| Responsibility                       | Collaborators |
-| :----------------------------------- | :------------ |
-| Getting list of notification details | Notification  |
-| Provide data to notification models  |               |
-| Update notification list views       |               |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Accept/reject lottery invitations | Event |
+| Accept/reject co-organizer invites | User |
 
-# MultiImageViewModel (view-model)
+# SessionStore (view-model)
 
-| Responsibility                                       | Collaborators |
-| :--------------------------------------------------- | :------------ |
-| Supply existing images to views                      | Image         |
-| Create new images in the model                       |               |
-| Hydrate and update the image model from the database |               |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Persist current session user/device IDs | UserViewModel |
+| Expose role mask for UI gating | User |
 
-# MultiExternalUserViewModel (view-model)
+# FragmentInfoStore (view-model)
 
-| Responsibility                                | Collaborators |
-| :-------------------------------------------- | :------------ |
-| Hydrate and update the list of external users | ExternalUser  |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Provide title/subtitle/icon metadata for screens | Fragments |
+
+# LoaderState (view-model)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Track active async tasks for loading UI | Fragments |
 
 ---
 
-# UserSettingsFragment (view)
+# RegisterFragment (view)
 
-| Responsibility                    | Collaborators |
-| :-------------------------------- | :------------ |
-| Displays editable profile details | UserViewModel |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Collect registration details | UserViewModel |
+| Create user account and start session | SessionStore |
 
-# EventBrowserFragment (view)
+# AccountFragment (view)
 
-| Responsibility                              | Collaborators       |
-| :------------------------------------------ | :------------------ |
-| Displays a list of available events to join | MultiEventViewModel |
-|                                             | EventListAdapter    |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Display current user profile details | UserViewModel |
+| Navigate to account editing | AdminAccountEditFragment |
 
-# EventCreationFragment (view)
+# AdminAccountEditFragment (view)
 
-| Responsibility                                                                   | Collaborators  |
-| :------------------------------------------------------------------------------- | :------------- |
-| Displays editable event details                                                  | EventViewModel |
-| Displays an option to edit event images Displays an option to save event details |               |
-
-# EventDetailsFragment (view)
-
-| Responsibility                                                                                 | Collaborators  |
-| :--------------------------------------------------------------------------------------------- | :------------- |
-| Displays the details of a specific event                                                       | EventViewModel |
-| Displays how many people are interested in this event                                           | EventViewModel |
-| Display options to join/exit an event wait list for entrants                                    | EventViewModel |
-| Display enrollment and management options as appropriate                                       | ImageViewModel |
-| Loads organizer name                                                                            | EventViewModel |
-| Reads session                                                                                   | SessionStore   |
-
-# EventListFragment (view)
-
-| Responsibility                                                                     | Collaborators      |
-| :--------------------------------------------------------------------------------- | :----------------- |
-| Displays events for which the user has joined the wait list/indicated interest for | EventListViewModel |
-
-# ScanQrFragment (view)
-
-| Responsibility              | Collaborators  |
-| :-------------------------- | :------------- |
-| Displays device camera view | EventViewModel |
-
-# FilterFragment (view)
-
-| Responsibility                    | Collaborators       |
-| :-------------------------------- | :------------------ |
-| Display editable filtering fields | MultiEventViewModel |
-
-# HistoryFragment (view)
-
-| Responsibility                                                | Collaborators       |
-| :------------------------------------------------------------ | :------------------ |
-| Displays a list of events the user has enrolled in previously | UserViewModel       |
-|                                                               | MultiEventViewModel |
-|                                                               | EventListAdapter    |
-
-# HomeFragment (view)
-
-| Responsibility                                  | Collaborators              |
-| :---------------------------------------------- | :------------------------- |
-| Displays notifications sent to a user           | MultiNotificationViewModel |
-| Displays other relevant information to the user | NotificationListAdapter    |
-
-# EventManagerFragment (view)
-
-| Responsibility                                             | Collaborators |
-| :--------------------------------------------------------- | :------------ |
-| Displays various options for organizers surrounding events |               |
-
-# WaitListFragment (view)
-
-| Responsibility                                                       | Collaborators   |
-| :------------------------------------------------------------------- | :-------------- |
-| Displays a list of entrants who are in the waiting list for an event | EventViewModel  |
-| Allow for CSV export of the user list                                | UserListAdapter |
-
-# NotificationEditFragment (view)
-
-| Responsibility                                                                                | Collaborators         |
-| :-------------------------------------------------------------------------------------------- | :-------------------- |
-| Displays editable fields about notification details                                           | NotificationViewModel |
-| Display an option to send notification Display options to send to specific groups of entrants |                       |
-
-# EventDashboardFragment (view)
-
-| Responsibility                                                                            | Collaborators       |
-| :---------------------------------------------------------------------------------------- | :------------------ |
-| Displays a list of all events created by an organizer                                      | EventViewModel      |
-| Displays an option to add new events                                                       | EventViewModel      |
-|                                                                                            | EventCardAdapter    |
-|                                                                                            | ImageViewModel      |
-|                                                                                            | SessionStore        |
-
-# NotificationHistoryFragment (view)
-
-| Responsibility                                               | Collaborators              |
-| :----------------------------------------------------------- | :------------------------- |
-| Displays a list of notifications previously sent by the user | MultiNotificationViewModel |
-|                                                              | NotificationListAdapter    |
-
-# AdminImageBrowserFragment (view)
-
-| Responsibility                                | Collaborators       |
-| :-------------------------------------------- | :------------------ |
-| Displays a list of images form across the app | MultiImageViewModel |
-| Displays options to remove images             | ImageListAdapter    |
-
-# AdminProfileBrowserFragment (view)
-
-| Responsibility                           | Collaborators              |
-| :--------------------------------------- | :------------------------- |
-| Displays a list of user profiles         | MultiExternalUserViewModel |
-| Displays options to remove user profiles | ExternalUserListAdapter    |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Edit user profile fields | UserViewModel |
+| Save updated profile data | SessionStore |
 
 # AdminPanelFragment (view)
 
-| Responsibility                     | Collaborators |
-| :--------------------------------- | :------------ |
-| Displays options for admin actions |               |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Present admin navigation actions | FragmentInfoStore |
+
+# AdminProfileBrowserFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Display all user profiles | UserViewModel |
+| Support profile list browsing | ProfileAdapter |
+
+# AdminEventBrowserFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Display all events for admins | EventViewModel |
+| Render event cards | EventCardAdapter |
+
+# AdminImageBrowserFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Display all uploaded images | ImageViewModel |
+| Render image cards | ImageCardAdapter |
+
+# AdminNotificationHistoryFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Display notification history | NotificationViewModel |
+| Render notification list | NotificationAdapter |
+
+# EntrantEventBrowserFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Display available events for entrants | EventViewModel |
+| Render event cards | EventCardAdapter |
+
+# EntrantEventListFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Display events the entrant is in | EventViewModel |
+| Render event cards | EventCardAdapter |
+
+# EntrantEventHistoryFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Display entrant event history | EventViewModel |
+| Render event cards | EventCardAdapter |
+
+# EventCreateEditorFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Create or edit event details | EventViewModel |
+| Upload/select event image | ImageViewModel |
+
+# EventDashboardFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Display organizer-owned events | EventViewModel |
+| Render event cards | EventCardAdapter |
+
+# EventDetailsFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Display event details and image | EventViewModel |
+| Join/leave waitlist and location checks | SessionStore |
+| Display and manage comments | CommentViewModel |
+| Render comment list | CommentAdapter |
+
+# EventFilterFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Configure event list filters/sorting | EventViewModel |
+
+# EventInviteFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Invite users to private events | EventViewModel |
+| Browse user list for invites | UserViewModel |
+| Render invite profiles | ProfileAdapter |
+
+# InviteCoOrganizerFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Invite or manage co-organizers | EventViewModel |
+| Browse user list for invites | UserViewModel |
+| Render invite profiles | ProfileAdapter |
+
+# EventManagerFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Present organizer event management actions | EventViewModel |
+
+# EventNotificationEditorFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Compose event notifications | NotificationViewModel |
+| Select recipient groups | EventViewModel |
+
+# EventQRCodeFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Display and share event QR code | EventViewModel |
+
+# ShowQRFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Display user QR code | SessionStore |
+
+# EventWaitingListFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Display event waitlist/selected/final/cancelled/rejected lists | EventViewModel |
+| Export lists to CSV | CsvExporter |
+| Render user list | ProfileAdapter |
+
+# EventWaitingListMapFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Display waitlist entrants on a map | EventViewModel |
+| Use geolocation markers | GeocoderUtil |
+
+# HomeFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Display undismissed notifications | NotificationViewModel |
+| Accept/reject invites from notifications | InviteViewModel |
+| Render notification feed | UndismissedNotificationAdapter |
+
+# InformationFragment (view)
+
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Display app help/info content | FragmentInfoStore |
 
 ---
 
-# ExternalUserListAdapter (array adapter)
+# EventCardItem (adapter model)
 
-| Responsibility                                                       | Collaborators    |
-| :------------------------------------------------------------------- | :--------------- |
-| Convert external user objects into viewable elements to be displayed | WaitListFragment |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Hold event card display data (title, time, location, image) | EventCardAdapter |
 
-# EventListAdapter (array adapter)
+# EventCardAdapter (adapter)
 
-| Responsibility                                               | Collaborators        |
-| :----------------------------------------------------------- | :------------------- |
-| Convert event objects into viewable elements to be displayed | EventBrowserFragment |
-|                                                              | EventListFragment    |
-|                                                              | DashboardFragment    |
-|                                                              | HistoryFragment      |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Render event list cards | EventCardItem |
+| Handle card click callbacks | Fragments |
 
-# NotificationListAdapter (array adapter)
+# CommentAdapter (adapter)
 
-| Responsibility                                                      | Collaborators               |
-| :------------------------------------------------------------------ | :-------------------------- |
-| Convert notification objects into viewable elements to be displayed | HomeFragment                |
-|                                                                     | NotificationHistoryFragment |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Render comment list rows | Comment |
+| Provide list for EventDetailsFragment | EventDetailsFragment |
 
-# ImageListAdapter (array adapter)
+# ImageCardAdapter (adapter)
 
-| Responsibility                                                                | Collaborators             |
-| :---------------------------------------------------------------------------- | :------------------------ |
-| Convert image objects into viewable elements to be displayed in a list format | AdminImageBrowserFragment |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Render image cards | Image |
+| Provide list for AdminImageBrowserFragment | AdminImageBrowserFragment |
 
----
+# NotificationAdapter (adapter)
 
-# Additional/Updated CRC Cards based on the implementation in our app.
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Render notification history | ExternalNotification |
+| Provide list for AdminNotificationHistoryFragment | AdminNotificationHistoryFragment |
 
-# MainActivity
+# UndismissedNotificationAdapter (adapter)
 
-| Responsibility            | Collaborators |
-| :------------------------ | :------------ |
-| Initialize App UI         | SessionStore  |
-| Navigation                | FragmentInfoStore |
-| Role based navigation     | UserViewModel |
-|                           | SmartBurger |
-|                           | SmartBurgerState |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Render undismissed notifications | ExternalUndismissedNotification |
+| Provide list for HomeFragment | HomeFragment |
 
-# SessionStore
+# ProfileAdapter (adapter)
 
-| Responsibility                      | Collaborators |
-| :---------------------------------- | :------------ |
-| Persist session (user/device)       | SharedPreferences |
-| Expose session + role mask          | Observing fragments |
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Render ExternalUser profile rows | ExternalUser |
+| Provide list for profile/ invite views | AdminProfileBrowserFragment |
 
-# FragmentInfoStore
+# WaitingListViewHolder (adapter)
 
-| Responsibility                 | Collaborators |
-| :----------------------------- | :------------ |
-| Provide title/subtitle/icon    | Fragments |
-| Update top bar                 | MainActivity |
-
-# ImageViewModel
-
-| Responsibility                          | Collaborators |
-| :-------------------------------------- | :------------ |
-| Upload/load event images                | Firebase Functions |
-| Provide images to UI                    | Event editor/details fragments |
-
-# EventDashboardFragment
-
-| Responsibility                          | Collaborators |
-| :-------------------------------------- | :------------ |
-| Show organizer’s created events         | EventViewModel |
-| Load event images                       | ImageViewModel |
-| Read session                            | SessionStore |
-| Render list                             | EventCardAdapter |
-
-# EntrantEventBrowserFragment
-
-| Responsibility                          | Collaborators |
-| :-------------------------------------- | :------------ |
-| Show available events to join           | EventViewModel |
-| Load event images                       | ImageViewModel |
-| Read session                            | SessionStore |
-| Render list                             | EventCardAdapter |
-
-# EntrantEventListFragment
-
-| Responsibility                          | Collaborators |
-| :-------------------------------------- | :------------ |
-| Show enrolled events                    | EventViewModel |
-| Load event images                       | ImageViewModel |
-| Read session                            | SessionStore |
-| Render list                             | EventCardAdapter |
-
-# EntrantEventHistoryFragment
-
-| Responsibility                          | Collaborators |
-| :-------------------------------------- | :------------ |
-| Show past events                        | EventViewModel |
-| Load event images                       | ImageViewModel |
-| Read session                            | SessionStore |
-| Render list                             | EventCardAdapter |
-
-# EventCreateEditorFragment
-
-| Responsibility                          | Collaborators |
-| :-------------------------------------- | :------------ |
-| Create/update event                     | EventViewModel |
-| Upload/load images                      | ImageViewModel |
-| Read session                            | SessionStore |
-
-# EventWaitingListFragment
-
-| Responsibility                          | Collaborators |
-| :-------------------------------------- | :------------ |
-| Display waitlist                        | EventViewModel |
-| Read session                            | SessionStore |
-
-# AdminEventBrowserFragment
-
-| Responsibility                          | Collaborators |
-| :-------------------------------------- | :------------ |
-| Browse all events                       | EventViewModel |
-| Load event images                       | ImageViewModel |
-| Read session                            | SessionStore |
-| Render list                             | EventCardAdapter |
-
-# AccountFragment
-
-| Responsibility                          | Collaborators |
-| :-------------------------------------- | :------------ |
-| Display and edit account details        | UserViewModel |
-| Update or delete user                   | UserViewModel |
-| Read session                            | SessionStore |
-
-# RegisterFragment
-
-| Responsibility                          | Collaborators |
-| :-------------------------------------- | :------------ |
-| Collect registration details            | UserViewModel |
-| Create user/session                     | SessionStore |
-
-# AdminProfileBrowserFragment=
-
-| Responsibility                          | Collaborators |
-| :-------------------------------------- | :------------ |
-| Display all users for admin             | UserViewModel |
-| Remove users                            | ProfileAdapter |
-
+| Responsibility | Collaborators |
+| :-- | :-- |
+| Render waitlist entry rows | ExternalUser |
+| Provide row binding for ProfileAdapter | EventWaitingListFragment |
